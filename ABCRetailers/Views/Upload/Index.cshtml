@@ -1,0 +1,34 @@
+﻿@model ABCRetailers.Models.FileUploadModel
+@{
+    ViewData["Title"] = "Upload Payment Proof";
+}
+
+<h1>Upload Payment Proof</h1>
+
+<p>Please upload a proof of payment (PDF, JPG, PNG). Maximum file size: 5 MB.</p>
+
+<form asp-action="Index" method="post" enctype="multipart/form-data">
+    <div class="form-group mb-3">
+        <label asp-for="ProofOfPayment"></label>
+        <input asp-for="ProofOfPayment" type="file" class="form-control" />
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="OrderId"></label>
+        <input asp-for="OrderId" class="form-control" />
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="CustomerName"></label>
+        <input asp-for="CustomerName" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Upload</button>
+</form>
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success mt-3">
+        @TempData["Message"]
+    </div>
+}
